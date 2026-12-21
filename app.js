@@ -61,7 +61,6 @@
     lightboxLink: document.getElementById("lightbox-link"),
     lightboxEditBtn: document.getElementById("lightbox-edit-btn"),
     // Quick Editor drawer
-    editorFab: document.getElementById("editor-fab"),
     editorDrawer: document.getElementById("editor-drawer"),
     editorClose: document.getElementById("editor-close"),
     editorTabBtns: Array.from(document.querySelectorAll(".editor-tab-btn")),
@@ -834,14 +833,6 @@ window.SITE_CONTENT = ${serialized};
     });
 
     // Quick Editor controls
-    els.editorFab.addEventListener("click", () => {
-      if (els.editorDrawer.hidden) {
-        const map = ["messages", "photos", "projects"];
-        openEditor(map[activeTabIndex] || "photos");
-      } else {
-        closeEditor();
-      }
-    });
     els.editorClose.addEventListener("click", closeEditor);
     els.editorTabBtns.forEach((btn) => {
       btn.addEventListener("click", () => {

@@ -35,7 +35,7 @@ The responsive grid wraps automatically as you add more cards.
 
 ### Option 2: Use the Built-in Quick Editor
 
-1. Click the small pencil icon in the bottom-right corner (or press **`E`**).
+1. Press **`E`** (or click any card and select **Edit Card**).
 2. Switch between **Photos (Tab 2)**, **Projects (Tab 3)**, and **Home (Tab 1)**.
 3. Click **`+ Add Card`**, upload an image or paste a path/URL, edit the caption, reorder, or delete cards live.
 4. Click **`Download content.js`** and replace `content.js` in this repository.

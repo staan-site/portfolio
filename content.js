@@ -4,9 +4,8 @@
    Edit this ONE file to change text, images, links, or add more placeholder
    cards to Tab 2 (Photos / Camera icon) and Tab 3 (Projects / Folder icon).
 
-   Tip: You can also press "E" on the website (or click the small edit icon
-   in the bottom-right corner) to add, swap, or reorder cards visually and
-   download an updated copy of this content.js file!
+   Tip: You can also press "E" on the website to add, swap, or reorder cards
+   visually and download an updated copy of this content.js file!
 
    How to add an image:
    1. Put your image file inside the `assets/` folder (e.g. `assets/shot1.jpg`)

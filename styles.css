@@ -942,46 +942,6 @@ a {
 }
 
 /* ==========================================================================
-   Discreet Floating Quick Editor Trigger (bottom-right)
-   ========================================================================== */
-.editor-fab {
-  position: fixed;
-  right: max(20px, env(safe-area-inset-right, 20px));
-  bottom: max(34px, env(safe-area-inset-bottom, 34px));
-  z-index: 44;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  color: rgba(255, 255, 255, 0.88);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  opacity: 0.76;
-  transition:
-    opacity 0.28s ease,
-    transform 0.38s var(--spring-liquid),
-    box-shadow 0.3s ease;
-}
-
-.editor-fab svg {
-  position: relative;
-  z-index: 3;
-}
-
-.editor-fab:hover,
-.editor-fab:focus-visible {
-  opacity: 1;
-  transform: scale(1.09) rotate(-6deg);
-  box-shadow: var(--shadow-glass-hover);
-}
-
-.editor-fab:active {
-  transform: scale(0.94);
-}
-
-/* ==========================================================================
    Modals (Contact Me + Lightbox)
    ========================================================================== */
 .modal-overlay {
@@ -1591,14 +1551,7 @@ a {
 
   .dock {
     height: 62px;
-    width: min(360px, calc(100vw - 84px));
-  }
-
-  .editor-fab {
-    width: 42px;
-    height: 42px;
-    right: 14px;
-    bottom: max(32px, env(safe-area-inset-bottom, 32px));
+    width: min(360px, 100%);
   }
 }
 
@@ -1615,15 +1568,6 @@ a {
   .nav-avatar-img {
     width: 58px;
     max-height: 72px;
-  }
-
-  .dock-wrap {
-    justify-content: flex-start;
-    padding-left: 14px;
-  }
-
-  .dock {
-    width: calc(100vw - 78px);
   }
 }
 
