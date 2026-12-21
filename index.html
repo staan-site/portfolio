@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staan.Site — Portfolio</title>
+  <meta name="description" content="Personal site of Stan — full-time student, owner of NetReach and NetBerry." />
+  <link rel="icon" type="image/png" href="assets/avatar.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient monochrome studio backdrop so Liquid Glass refraction is visible -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--1"></div>
+    <div class="ambient-orb ambient-orb--2"></div>
+    <div class="ambient-orb ambient-orb--3"></div>
+  </div>
+
+  <!-- Hidden SVG optical refraction filter for subtle Liquid Glass distortion -->
+  <svg class="svg-filters" aria-hidden="true" width="0" height="0">
+    <defs>
+      <filter id="liquid-glass-refract" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.012 0.018"
+          numOctaves="2"
+          seed="7"
+          result="noise"
+        />
+        <feGaussianBlur in="noise" stdDeviation="2" result="softNoise" />
+        <feDisplacementMap
+          in="SourceGraphic"
+          in2="softNoise"
+          scale="8"
+          xChannelSelector="R"
+          yChannelSelector="G"
+        />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Main viewport shell -->
+  <div class="app-shell">
+    <!-- Top Floating Liquid Glass Navigation Bar -->
+    <header class="top-nav-wrap">
+      <nav class="top-nav glass-surface glass-pill" id="top-nav" aria-label="Primary">
+        <a href="#home" class="brand-link" id="brand-link">
+          <span class="brand-name" id="brand-name">Staan.Site</span>
+        </a>
+
+        <!-- Center chibi avatar peeking out above the glass pill rim -->
+        <button
+          type="button"
+          class="nav-avatar-btn"
+          id="nav-avatar-btn"
+          aria-label="Go to Home"
+          title="Staan.Site"
+        >
+          <img
+            src="assets/avatar.png"
+            alt="Stan chibi avatar"
+            class="nav-avatar-img"
+            id="nav-avatar-img"
+            width="229"
+            height="272"
+          />
+        </button>
+
+        <button
+          type="button"
+          class="contact-pill-btn glass-subpill"
+          id="contact-btn"
+        >
+          <span id="contact-btn-label">Contact Me</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Switchable Tab Content Views -->
+    <main class="stage" id="stage">
+      <!-- Single accessible H1 (visually integrated with screen readers while keeping reference layout pure) -->
+      <h1 class="sr-only" id="page-heading">Staan.Site — Home</h1>
+
+      <!-- TAB 1: HOME (Message Cards matching photo 1) -->
+      <section
+        class="tab-panel is-active"
+        id="panel-home"
+        role="tabpanel"
+        aria-labelledby="tab-home"
+        data-tab-index="0"
+      >
+        <div class="messages-layout" id="messages-grid">
+          <!-- Populated cleanly from content.js -->
+        </div>
+      </section>
+
+      <!-- TAB 2: PHOTOS / CAMERA (Showcase placeholders matching photo 2 layout) -->
+      <section
+        class="tab-panel"
+        id="panel-photos"
+        role="tabpanel"
+        aria-labelledby="tab-photos"
+        data-tab-index="1"
+        hidden
+      >
+        <div class="showcase-grid" id="photos-grid">
+          <!-- Populated cleanly from content.js -->
+        </div>
+      </section>
+
+      <!-- TAB 3: PROJECTS / FOLDER (Showcase placeholders matching photo 2 layout) -->
+      <section
+        class="tab-panel"
+        id="panel-projects"
+        role="tabpanel"
+        aria-labelledby="tab-projects"
+        data-tab-index="2"
+        hidden
+      >
+        <div class="showcase-grid" id="projects-grid">
+          <!-- Populated cleanly from content.js -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Floating Liquid Glass Tab Dock -->
+    <div class="dock-wrap">
+      <div
+        class="dock glass-surface glass-pill"
+        id="dock"
+        role="tablist"
+        aria-label="Site sections"
+      >
+        <!-- Sliding & draggable Liquid Glass active lens pill -->
+        <div class="dock-lens glass-subpill" id="dock-lens" aria-hidden="true"></div>
+
+        <button
+          type="button"
+          class="dock-tab is-active"
+          id="tab-home"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-home"
+          data-tab="home"
+          data-index="0"
+          aria-label="Home"
+          title="Home"
+        >
+          <svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3.2L3.5 10.3a1 1 0 0 0 .64 1.77H5.5v7.43A1.5 1.5 0 0 0 7 21h3.25a.75.75 0 0 0 .75-.75v-4.5a1 1 0 0 1 2 0v4.5a.75.75 0 0 0 .75.75H17a1.5 1.5 0 0 0 1.5-1.5v-7.43h1.36a1 1 0 0 0 .64-1.77L12 3.2z" fill="currentColor" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="dock-tab"
+          id="tab-photos"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-photos"
+          data-tab="photos"
+          data-index="1"
+          aria-label="Photos"
+          title="Photos"
+        >
+          <svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9.4 4.5a1.5 1.5 0 0 0-1.25.67L7.1 6.75H5a2.75 2.75 0 0 0-2.75 2.75v7.75A2.75 2.75 0 0 0 5 20h14a2.75 2.75 0 0 0 2.75-2.75V9.5A2.75 2.75 0 0 0 19 6.75h-2.1l-1.05-1.58a1.5 1.5 0 0 0-1.25-.67H9.4zm2.6 5.25a4.25 4.25 0 1 1 0 8.5 4.25 4.25 0 0 1 0-8.5zm0 1.9a2.35 2.35 0 1 0 0 4.7 2.35 2.35 0 0 0 0-4.7z" fill="currentColor" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="dock-tab"
+          id="tab-projects"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-projects"
+          data-tab="projects"
+          data-index="2"
+          aria-label="Projects"
+          title="Projects"
+        >
+          <svg class="dock-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4.75 5A2.75 2.75 0 0 0 2 7.75v8.5A2.75 2.75 0 0 0 4.75 19h14.5A2.75 2.75 0 0 0 22 16.25v-6.5A2.75 2.75 0 0 0 19.25 7H11.9l-1.6-1.4A2.25 2.25 0 0 0 8.8 5H4.75z" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Discreet bottom-right Quick Editor trigger (keeps the main layout pure) -->
+    <button
+      type="button"
+      class="editor-fab glass-surface"
+      id="editor-fab"
+      aria-label="Customize placeholders"
+      title="Edit placeholders (E)"
+    >
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path d="M16.86 3.49a2.1 2.1 0 0 1 2.97 2.97l-9.9 9.9-3.95.98.98-3.95 9.9-9.9zm-8.6 10.62-.42 1.7 1.7-.42 8.75-8.75-1.28-1.28-8.75 8.75zM4 20.25h16a.75.75 0 0 1 0 1.5H4a.75.75 0 0 1 0-1.5z" fill="currentColor" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Contact Me Liquid Glass Modal -->
+  <div class="modal-overlay" id="contact-modal" hidden>
+    <div class="modal-backdrop" data-close-modal="contact-modal"></div>
+    <div
+      class="modal-card glass-surface"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="contact-modal-title"
+    >
+      <button
+        type="button"
+        class="modal-close"
+        id="contact-modal-close"
+        aria-label="Close contact dialog"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M6.22 6.22a.75.75 0 0 1 1.06 0L12 10.94l4.72-4.72a.75.75 0 1 1 1.06 1.06L13.06 12l4.72 4.72a.75.75 0 1 1-1.06 1.06L12 13.06l-4.72 4.72a.75.75 0 0 1-1.06-1.06L10.94 12 6.22 7.28a.75.75 0 0 1 0-1.06z" fill="currentColor" />
+        </svg>
+      </button>
+
+      <div class="contact-header">
+        <img
+          src="assets/avatar.png"
+          alt=""
+          class="contact-avatar"
+          id="contact-avatar"
+        />
+        <div>
+          <h2 id="contact-modal-title">Contact Stan</h2>
+          <p id="contact-modal-subtitle">Reach out for projects, NetReach, NetBerry, or collaborations.</p>
+        </div>
+      </div>
+
+      <div class="contact-email-row">
+        <span class="contact-email-value" id="contact-email-value">hello@staan.site</span>
+        <button type="button" class="pill-action-btn" id="copy-email-btn">Copy</button>
+      </div>
+
+      <div class="contact-links" id="contact-links">
+        <!-- Populated from content.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal for inspecting any photo or project card -->
+  <div class="modal-overlay" id="lightbox-modal" hidden>
+    <div class="modal-backdrop" data-close-modal="lightbox-modal"></div>
+    <div
+      class="modal-card lightbox-card glass-surface"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightbox-title"
+    >
+      <button
+        type="button"
+        class="modal-close"
+        id="lightbox-close"
+        aria-label="Close preview"
+      >
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M6.22 6.22a.75.75 0 0 1 1.06 0L12 10.94l4.72-4.72a.75.75 0 1 1 1.06 1.06L13.06 12l4.72 4.72a.75.75 0 1 1-1.06 1.06L12 13.06l-4.72 4.72a.75.75 0 0 1-1.06-1.06L10.94 12 6.22 7.28a.75.75 0 0 1 0-1.06z" fill="currentColor" />
+        </svg>
+      </button>
+
+      <div class="lightbox-media" id="lightbox-media"></div>
+      <div class="lightbox-meta">
+        <h2 id="lightbox-title">Card Title</h2>
+        <p id="lightbox-caption"></p>
+        <div class="lightbox-actions">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="pill-action-btn" id="lightbox-link" hidden>Open Link</a>
+          <button type="button" class="pill-action-btn pill-action-btn--ghost" id="lightbox-edit-btn">Edit Card</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Editor Drawer: effortlessly edit/add/remove placeholders in Tab 2 & Tab 3 -->
+  <aside
+    class="editor-drawer glass-surface"
+    id="editor-drawer"
+    aria-label="Placeholder Quick Editor"
+    hidden
+  >
+    <div class="editor-header">
+      <div>
+        <h2>Edit Placeholders</h2>
+        <p>Changes preview live in your browser. Download <code>content.js</code> to save to GitHub.</p>
+      </div>
+      <button type="button" class="modal-close editor-close" id="editor-close" aria-label="Close editor">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M6.22 6.22a.75.75 0 0 1 1.06 0L12 10.94l4.72-4.72a.75.75 0 1 1 1.06 1.06L13.06 12l4.72 4.72a.75.75 0 1 1-1.06 1.06L12 13.06l-4.72 4.72a.75.75 0 0 1-1.06-1.06L10.94 12 6.22 7.28a.75.75 0 0 1 0-1.06z" fill="currentColor" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="editor-tabs" role="tablist" aria-label="Edit section">
+      <button type="button" class="editor-tab-btn is-active" data-editor-section="photos" id="editor-tab-photos">Photos (Tab 2)</button>
+      <button type="button" class="editor-tab-btn" data-editor-section="projects" id="editor-tab-projects">Projects (Tab 3)</button>
+      <button type="button" class="editor-tab-btn" data-editor-section="messages" id="editor-tab-messages">Home (Tab 1)</button>
+    </div>
+
+    <div class="editor-toolbar">
+      <button type="button" class="pill-action-btn" id="editor-add-btn">+ Add Card</button>
+      <label class="editor-toggle">
+        <input type="checkbox" id="editor-hints-toggle" checked />
+        <span>Empty box hints</span>
+      </label>
+    </div>
+
+    <div class="editor-list" id="editor-list"></div>
+
+    <div class="editor-footer">
+      <button type="button" class="pill-action-btn" id="editor-download-btn">Download content.js</button>
+      <button type="button" class="pill-action-btn pill-action-btn--ghost" id="editor-copy-btn">Copy JS</button>
+      <button type="button" class="pill-action-btn pill-action-btn--danger" id="editor-reset-btn">Reset</button>
+    </div>
+  </aside>
+
+  <!-- Subtle toast notification -->
+  <div class="toast glass-surface" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Optional HTML Reference Template (for anyone adding cards manually in JS/HTML) -->
+  <template id="showcase-card-template">
+    <article class="showcase-item">
+      <button type="button" class="showcase-frame glass-surface">
+        <div class="showcase-media">
+          <img alt="" loading="lazy" />
+          <div class="showcase-placeholder">
+            <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+              <path d="M4.75 5.5A2.25 2.25 0 0 0 2.5 7.75v8.5A2.25 2.25 0 0 0 4.75 18.5h14.5a2.25 2.25 0 0 0 2.25-2.25v-8.5a2.25 2.25 0 0 0-2.25-2.25H4.75zm0 1.5h14.5a.75.75 0 0 1 .75.75v6.14l-3.03-3.03a1.75 1.75 0 0 0-2.47 0l-2.66 2.66-1.56-1.56a1.75 1.75 0 0 0-2.47 0L4 15.77V7.75A.75.75 0 0 1 4.75 7zm4.5 2.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z" fill="currentColor" />
+            </svg>
+            <span class="showcase-placeholder-text"></span>
+          </div>
+        </div>
+      </button>
+      <div class="showcase-caption glass-surface">
+        <p></p>
+      </div>
+    </article>
+  </template>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
