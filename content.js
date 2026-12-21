@@ -65,18 +65,18 @@ window.SITE_CONTENT = {
   photos: [
     {
       id: "photo-1",
-      image: "", // e.g. "assets/photo-1.jpg" or "https://..."
+      image: "assets/7a69fca8504aa5a6cfbbb8e40a17057f.jpg", // e.g. "assets/photo-1.jpg" or "https://..."
       alt: "Photo placeholder 1",
-      title: "Photo 1",
-      caption: "Lorem Ipsum dolor sit amet\nmollit anim id est laborum",
-      link: "" // Optional: URL to open from the preview lightbox
+      title: "White Stock @ Carshalton Ponds",
+      caption: "Taken on Nikon D3200 more info on unsplash",
+      link: "https://unsplash.com/@stannersstairlift" // Optional: URL to open from the preview lightbox
     },
     {
       id: "photo-2",
-      image: "",
+      image: "/assets/IMG_9667.JPG",
       alt: "Photo placeholder 2",
-      title: "Photo 2",
-      caption: "Lorem Ipsum dolor sit amet\nmollit anim id est laborum",
+      title: "Holly in the light",
+      caption: "Taken on Nikon D3200 @ Box Hill Dorking",
       link: ""
     }
 
@@ -104,10 +104,10 @@ window.SITE_CONTENT = {
     },
     {
       id: "project-2",
-      image: "",
+      image: "assets/SPOILER_image.png",
       alt: "Project placeholder 2",
-      title: "Project 2",
-      caption: "Lorem Ipsum dolor sit amet\nmollit anim id est laborum",
+      title: "NetReach more to come when time goes on",
+      caption: "NetReach will return after the new year",
       link: ""
     }
 
