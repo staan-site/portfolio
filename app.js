@@ -1,11 +1,10 @@
 /* ==========================================================================
-   Staan.Site — Liquid Glass Interactions, Routing & Quick Editor
+   Staan.Site — Liquid Glass Interactions & Routing
    ========================================================================== */
 
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "staan_site_content_v1";
   const TABS = ["home", "photos", "projects"];
   const TAB_TITLES = {
     home: "Home",
@@ -16,11 +15,8 @@
   /* ------------------------------------------------------------------------
      State Management
      ------------------------------------------------------------------------ */
-  const defaultContent = structuredCloneSafe(window.SITE_CONTENT || {});
-  let content = loadContent();
+  const content = structuredCloneSafe(window.SITE_CONTENT || {});
   let activeTabIndex = getInitialTabIndex();
-  let editorSection = "photos";
-  let lastLightboxContext = null;
   let lensAnimatingTimer = null;
   let toastTimer = null;
 
@@ -59,17 +55,6 @@
     lightboxTitle: document.getElementById("lightbox-title"),
     lightboxCaption: document.getElementById("lightbox-caption"),
     lightboxLink: document.getElementById("lightbox-link"),
-    lightboxEditBtn: document.getElementById("lightbox-edit-btn"),
-    // Quick Editor drawer
-    editorDrawer: document.getElementById("editor-drawer"),
-    editorClose: document.getElementById("editor-close"),
-    editorTabBtns: Array.from(document.querySelectorAll(".editor-tab-btn")),
-    editorAddBtn: document.getElementById("editor-add-btn"),
-    editorHintsToggle: document.getElementById("editor-hints-toggle"),
-    editorList: document.getElementById("editor-list"),
-    editorDownloadBtn: document.getElementById("editor-download-btn"),
-    editorCopyBtn: document.getElementById("editor-copy-btn"),
-    editorResetBtn: document.getElementById("editor-reset-btn"),
     // Toast
     toast: document.getElementById("toast")
   };
@@ -79,34 +64,6 @@
      ------------------------------------------------------------------------ */
   function structuredCloneSafe(obj) {
     return JSON.parse(JSON.stringify(obj));
-  }
-
-  function loadContent() {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (parsed && typeof parsed === "object") {
-          return {
-            profile: { ...defaultContent.profile, ...(parsed.profile || {}) },
-            messages: Array.isArray(parsed.messages) ? parsed.messages : structuredCloneSafe(defaultContent.messages || []),
-            photos: Array.isArray(parsed.photos) ? parsed.photos : structuredCloneSafe(defaultContent.photos || []),
-            projects: Array.isArray(parsed.projects) ? parsed.projects : structuredCloneSafe(defaultContent.projects || [])
-          };
-        }
-      }
-    } catch (_) {
-      // Ignore storage errors (e.g. private mode)
-    }
-    return structuredCloneSafe(defaultContent);
-  }
-
-  function saveContent() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(content));
-    } catch (_) {
-      showToast("Browser storage is full — export content.js to save.");
-    }
   }
 
   function isSafeUrl(raw, allowDataImage = false) {
@@ -222,7 +179,7 @@
     container.innerHTML = "";
     const list = content[sectionKey] || [];
     const showHints = Boolean(content.profile?.showPlaceholderHints);
-    const hintText = content.profile?.placeholderHintText || "Add image in content.js or press E";
+    const hintText = content.profile?.placeholderHintText || "Add image in content.js";
 
     list.forEach((item, index) => {
       const fragment = els.templateCard.content.cloneNode(true);
@@ -266,10 +223,6 @@
     renderMessages();
     renderShowcaseGrid("photos", els.photosGrid);
     renderShowcaseGrid("projects", els.projectsGrid);
-    els.editorHintsToggle.checked = Boolean(content.profile?.showPlaceholderHints);
-    if (!els.editorDrawer.hidden) {
-      renderEditorList();
-    }
     bindGlassTiltAndSheen();
   }
 
@@ -488,8 +441,6 @@
   function openLightbox(sectionKey, index) {
     const item = (content[sectionKey] || [])[index];
     if (!item) return;
-    lastLightboxContext = { sectionKey, index };
-
     els.lightboxMedia.innerHTML = "";
     const safeImg = isSafeUrl(item.image, true) ? item.image.trim() : "";
     if (safeImg) {
@@ -499,7 +450,7 @@
       els.lightboxMedia.appendChild(img);
     } else {
       const emptyNote = document.createElement("span");
-      emptyNote.textContent = "No image set yet — click Edit Card to add one.";
+      emptyNote.textContent = "No image set yet — add one in content.js.";
       emptyNote.style.fontSize = "0.9rem";
       emptyNote.style.fontWeight = "500";
       els.lightboxMedia.appendChild(emptyNote);
@@ -516,273 +467,6 @@
     }
 
     openModal(els.lightboxModal);
-  }
-
-  /* ------------------------------------------------------------------------
-     Quick Editor Drawer (easy visual way to edit Tab 2, Tab 3, and Tab 1)
-     ------------------------------------------------------------------------ */
-  function openEditor(section) {
-    if (section) editorSection = section;
-    els.editorTabBtns.forEach((b) => {
-      b.classList.toggle("is-active", b.dataset.editorSection === editorSection);
-    });
-    els.editorDrawer.hidden = false;
-    renderEditorList();
-  }
-
-  function closeEditor() {
-    els.editorDrawer.hidden = true;
-  }
-
-  function renderEditorList() {
-    els.editorList.innerHTML = "";
-    const list = content[editorSection] || [];
-
-    list.forEach((item, index) => {
-      const card = document.createElement("div");
-      card.className = "editor-item";
-
-      const head = document.createElement("div");
-      head.className = "editor-item-head";
-
-      const badge = document.createElement("span");
-      badge.className = "editor-item-badge";
-      badge.textContent =
-        editorSection === "messages"
-          ? `Message ${index + 1}`
-          : `${editorSection === "photos" ? "Photo" : "Project"} ${index + 1}`;
-
-      const actions = document.createElement("div");
-      actions.className = "editor-item-actions";
-
-      const upBtn = makeMiniBtn("↑", "Move up", () => moveItem(index, -1), index === 0);
-      const downBtn = makeMiniBtn("↓", "Move down", () => moveItem(index, 1), index === list.length - 1);
-      const delBtn = makeMiniBtn("×", "Delete card", () => deleteItem(index), false, true);
-
-      actions.append(upBtn, downBtn, delBtn);
-      head.append(badge, actions);
-      card.appendChild(head);
-
-      if (editorSection === "messages") {
-        card.appendChild(
-          makeSelectField("Icon Type", item.type || "alert", [
-            { value: "avatar", label: "Stan Avatar" },
-            { value: "alert", label: "Exclamation (!)" }
-          ], (val) => {
-            item.type = val;
-            onContentMutated(false);
-          })
-        );
-        card.appendChild(
-          makeTextField("Title", item.title || "", "New message from...", (val) => {
-            item.title = val;
-            onContentMutated(false);
-          })
-        );
-        card.appendChild(
-          makeTextareaField("Message Body", item.body || "", "Write message text...", 3, (val) => {
-            item.body = val;
-            onContentMutated(false);
-          })
-        );
-      } else {
-        card.appendChild(
-          makeTextField("Title (for preview)", item.title || "", "e.g. NetReach", (val) => {
-            item.title = val;
-            onContentMutated(false);
-          })
-        );
-        card.appendChild(makeImageField(item, index));
-        card.appendChild(
-          makeTextareaField("Caption (shown under card)", item.caption || "", "Two short lines look best...", 2, (val) => {
-            item.caption = val;
-            onContentMutated(false);
-          })
-        );
-        card.appendChild(
-          makeTextField("Optional Link URL", item.link || "", "https://...", (val) => {
-            item.link = val;
-            onContentMutated(false);
-          })
-        );
-      }
-
-      els.editorList.appendChild(card);
-    });
-  }
-
-  function makeMiniBtn(label, title, onClick, disabled = false, danger = false) {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = `icon-mini-btn${danger ? " icon-mini-btn--danger" : ""}`;
-    btn.textContent = label;
-    btn.title = title;
-    btn.setAttribute("aria-label", title);
-    btn.disabled = disabled;
-    btn.style.opacity = disabled ? "0.35" : "1";
-    btn.addEventListener("click", onClick);
-    return btn;
-  }
-
-  function makeTextField(labelText, value, placeholder, onChange) {
-    const wrap = document.createElement("label");
-    wrap.className = "editor-field";
-    const span = document.createElement("span");
-    span.textContent = labelText;
-    const input = document.createElement("input");
-    input.type = "text";
-    input.value = value;
-    input.placeholder = placeholder;
-    input.addEventListener("input", () => onChange(input.value));
-    wrap.append(span, input);
-    return wrap;
-  }
-
-  function makeTextareaField(labelText, value, placeholder, rows, onChange) {
-    const wrap = document.createElement("label");
-    wrap.className = "editor-field";
-    const span = document.createElement("span");
-    span.textContent = labelText;
-    const textarea = document.createElement("textarea");
-    textarea.rows = rows;
-    textarea.value = value;
-    textarea.placeholder = placeholder;
-    textarea.addEventListener("input", () => onChange(textarea.value));
-    wrap.append(span, textarea);
-    return wrap;
-  }
-
-  function makeSelectField(labelText, value, options, onChange) {
-    const wrap = document.createElement("label");
-    wrap.className = "editor-field";
-    const span = document.createElement("span");
-    span.textContent = labelText;
-    const select = document.createElement("select");
-    options.forEach((opt) => {
-      const o = document.createElement("option");
-      o.value = opt.value;
-      o.textContent = opt.label;
-      if (opt.value === value) o.selected = true;
-      select.appendChild(o);
-    });
-    select.addEventListener("change", () => onChange(select.value));
-    wrap.append(span, select);
-    return wrap;
-  }
-
-  function makeImageField(item) {
-    const wrap = document.createElement("div");
-    wrap.className = "editor-field";
-    const span = document.createElement("span");
-    span.textContent = "Image Path, URL, or Upload";
-
-    const row = document.createElement("div");
-    row.className = "editor-upload-row";
-
-    const input = document.createElement("input");
-    input.type = "text";
-    input.value = item.image && item.image.startsWith("data:image/") ? "" : (item.image || "");
-    input.placeholder = item.image && item.image.startsWith("data:image/")
-      ? "Local image loaded (clear to reset)"
-      : "assets/photo.jpg or https://...";
-    input.addEventListener("input", () => {
-      item.image = input.value.trim();
-      onContentMutated(false);
-    });
-
-    const fileLabel = document.createElement("label");
-    fileLabel.className = "file-btn";
-    fileLabel.textContent = "Upload";
-    const fileInput = document.createElement("input");
-    fileInput.type = "file";
-    fileInput.accept = "image/*";
-    fileInput.addEventListener("change", () => {
-      const file = fileInput.files && fileInput.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        if (typeof reader.result === "string") {
-          item.image = reader.result;
-          input.value = "";
-          input.placeholder = `Loaded: ${file.name}`;
-          onContentMutated(false);
-          showToast(`Previewed ${file.name}`);
-        }
-      };
-      reader.readAsDataURL(file);
-    });
-
-    fileLabel.appendChild(fileInput);
-    row.append(input, fileLabel);
-    wrap.append(span, row);
-    return wrap;
-  }
-
-  function addItem() {
-    const arr = content[editorSection] || (content[editorSection] = []);
-    const num = arr.length + 1;
-    if (editorSection === "messages") {
-      arr.push({
-        id: `msg-${Date.now()}`,
-        type: "alert",
-        title: `New message ${num}`,
-        body: "Write your message here."
-      });
-    } else {
-      const singular = editorSection === "photos" ? "Photo" : "Project";
-      arr.push({
-        id: `${editorSection.slice(0, -1)}-${Date.now()}`,
-        image: "",
-        alt: `${singular} placeholder ${num}`,
-        title: `${singular} ${num}`,
-        caption: "Lorem Ipsum dolor sit amet\nmollit anim id est laborum",
-        link: ""
-      });
-    }
-    onContentMutated(true);
-    // Switch main view so user sees the newly added placeholder right away
-    const targetTabIdx = editorSection === "messages" ? 0 : editorSection === "photos" ? 1 : 2;
-    if (activeTabIndex !== targetTabIdx) setActiveTab(targetTabIdx);
-    showToast("Added new placeholder card");
-  }
-
-  function moveItem(index, delta) {
-    const arr = content[editorSection];
-    const next = index + delta;
-    if (!arr || next < 0 || next >= arr.length) return;
-    [arr[index], arr[next]] = [arr[next], arr[index]];
-    onContentMutated(true);
-  }
-
-  function deleteItem(index) {
-    const arr = content[editorSection];
-    if (!arr) return;
-    arr.splice(index, 1);
-    onContentMutated(true);
-    showToast("Removed card");
-  }
-
-  function onContentMutated(rerenderEditor) {
-    saveContent();
-    renderProfile();
-    renderMessages();
-    renderShowcaseGrid("photos", els.photosGrid);
-    renderShowcaseGrid("projects", els.projectsGrid);
-    bindGlassTiltAndSheen();
-    if (rerenderEditor) renderEditorList();
-  }
-
-  function buildContentJsString() {
-    const serialized = JSON.stringify(content, null, 2);
-    return `/* ==========================================================================
-   Staan.Site — Easy Site Content & Placeholder Config
-   Generated by the built-in Quick Editor. Replace content.js in your repo.
-   Note: For best GitHub performance, save images inside assets/ and set
-   "image": "assets/your-file.jpg" instead of large base64 data URIs.
-   ========================================================================== */
-
-window.SITE_CONTENT = ${serialized};
-`;
   }
 
   /* ------------------------------------------------------------------------
@@ -819,10 +503,6 @@ window.SITE_CONTENT = ${serialized};
 
     // Lightbox modal
     els.lightboxClose.addEventListener("click", () => closeModal(els.lightboxModal));
-    els.lightboxEditBtn.addEventListener("click", () => {
-      closeModal(els.lightboxModal);
-      openEditor(lastLightboxContext ? lastLightboxContext.sectionKey : "photos");
-    });
 
     // Backdrop clicks close modals
     document.querySelectorAll("[data-close-modal]").forEach((el) => {
@@ -832,53 +512,7 @@ window.SITE_CONTENT = ${serialized};
       });
     });
 
-    // Quick Editor controls
-    els.editorClose.addEventListener("click", closeEditor);
-    els.editorTabBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        editorSection = btn.dataset.editorSection;
-        els.editorTabBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
-        renderEditorList();
-        const targetIdx = editorSection === "messages" ? 0 : editorSection === "photos" ? 1 : 2;
-        if (activeTabIndex !== targetIdx) setActiveTab(targetIdx);
-      });
-    });
-    els.editorAddBtn.addEventListener("click", addItem);
-    els.editorHintsToggle.addEventListener("change", () => {
-      content.profile.showPlaceholderHints = els.editorHintsToggle.checked;
-      onContentMutated(false);
-    });
-
-    els.editorDownloadBtn.addEventListener("click", () => {
-      const blob = new Blob([buildContentJsString()], { type: "application/javascript;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "content.js";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      showToast("Downloaded content.js");
-    });
-
-    els.editorCopyBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(buildContentJsString());
-        showToast("Copied content.js to clipboard");
-      } catch (_) {
-        showToast("Could not access clipboard — use Download instead");
-      }
-    });
-
-    els.editorResetBtn.addEventListener("click", () => {
-      localStorage.removeItem(STORAGE_KEY);
-      content = structuredCloneSafe(defaultContent);
-      renderAll();
-      showToast("Reset to content.js defaults");
-    });
-
-    // Keyboard shortcuts (Escape closes overlays, E toggles editor, 1/2/3 & arrows switch tabs)
+    // Keyboard shortcuts (Escape closes dialogs, 1/2/3 & arrows switch tabs)
     window.addEventListener("keydown", (e) => {
       const tag = (e.target && e.target.tagName) || "";
       const isTyping = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
@@ -886,18 +520,10 @@ window.SITE_CONTENT = ${serialized};
       if (e.key === "Escape") {
         if (!els.lightboxModal.hidden) return closeModal(els.lightboxModal);
         if (!els.contactModal.hidden) return closeModal(els.contactModal);
-        if (!els.editorDrawer.hidden) return closeEditor();
       }
       if (isTyping || e.metaKey || e.ctrlKey || e.altKey) return;
 
-      if (e.key.toLowerCase() === "e") {
-        if (els.editorDrawer.hidden) {
-          const map = ["messages", "photos", "projects"];
-          openEditor(map[activeTabIndex] || "photos");
-        } else {
-          closeEditor();
-        }
-      } else if (e.key === "1") {
+      if (e.key === "1") {
         setActiveTab(0);
       } else if (e.key === "2") {
         setActiveTab(1);

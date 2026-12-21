@@ -9,16 +9,19 @@ A minimal portfolio website built in pure HTML, CSS, and vanilla JavaScript with
   - Sliding & **draggable** active lens pill on the bottom dock with squash-and-stretch spring physics and glint sweep
   - Cursor-reactive specular highlight and subtle 3D liquid tilt on glass cards
   - Directional spring blur transitions between **Home (1)**, **Photos (2)**, and **Projects (3)**
-  - Keyboard shortcuts: `1` / `2` / `3`, `←` / `→`, `E` to toggle the Quick Editor, `Esc` to close dialogs
-- **Dead-Simple Placeholder Editing**: Edit one file (`content.js`) **or** use the built-in Quick Editor drawer in the browser.
+- Keyboard shortcuts: `1` / `2` / `3`, `←` / `→`, `Esc` to close dialogs
+- **Content configured in one place**: All site content is read-only on the website and is edited in `content.js`.
 
-## How to Change or Add Placeholders (Tab 2 & Tab 3)
+## How to Change or Add Content
 
-### Option 1: Edit `content.js` directly (recommended for GitHub)
+1. Put any images inside the `assets/` folder (for example `assets/my-photo.jpg`).
+2. Open [`content.js`](content.js) and update the matching section:
+   - `profile` for site and contact details
+   - `messages` for Home cards
+   - `photos` for the Photos tab
+   - `projects` for the Projects tab
 
-1. Drop your image inside the `assets/` folder (for example `assets/my-photo.jpg`).
-2. Open [`content.js`](content.js) and find the `photos:` array (Tab 2 — camera icon) or `projects:` array (Tab 3 — folder icon).
-3. Update `image` and `caption`, or copy and paste another card block:
+For photo and project cards, update `image` and `caption`, or copy and paste another card block:
 
 ```js
 {
@@ -31,21 +34,14 @@ A minimal portfolio website built in pure HTML, CSS, and vanilla JavaScript with
 }
 ```
 
-The responsive grid wraps automatically as you add more cards.
-
-### Option 2: Use the Built-in Quick Editor
-
-1. Press **`E`** (or click any card and select **Edit Card**).
-2. Switch between **Photos (Tab 2)**, **Projects (Tab 3)**, and **Home (Tab 1)**.
-3. Click **`+ Add Card`**, upload an image or paste a path/URL, edit the caption, reorder, or delete cards live.
-4. Click **`Download content.js`** and replace `content.js` in this repository.
+The responsive grid wraps automatically as you add more cards. Reload the website to see changes.
 
 ## Files
 
 - `index.html` — Page structure and modals
 - `styles.css` — Liquid Glass design tokens, specular rims, animations, and responsive layout
 - `content.js` — Single file controlling all text, links, messages, photos, and project cards
-- `app.js` — Tab switching, draggable dock lens, modals, and Quick Editor
+- `app.js` — Tab switching, draggable dock lens, and modals
 - `assets/` — Avatar and any images you add for your placeholders
 
 ## Hosting on GitHub Pages

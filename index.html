@@ -261,53 +261,10 @@
         <p id="lightbox-caption"></p>
         <div class="lightbox-actions">
           <a href="#" target="_blank" rel="noopener noreferrer" class="pill-action-btn" id="lightbox-link" hidden>Open Link</a>
-          <button type="button" class="pill-action-btn pill-action-btn--ghost" id="lightbox-edit-btn">Edit Card</button>
         </div>
       </div>
     </div>
   </div>
-
-  <!-- Quick Editor Drawer: effortlessly edit/add/remove placeholders in Tab 2 & Tab 3 -->
-  <aside
-    class="editor-drawer glass-surface"
-    id="editor-drawer"
-    aria-label="Placeholder Quick Editor"
-    hidden
-  >
-    <div class="editor-header">
-      <div>
-        <h2>Edit Placeholders</h2>
-        <p>Changes preview live in your browser. Download <code>content.js</code> to save to GitHub.</p>
-      </div>
-      <button type="button" class="modal-close editor-close" id="editor-close" aria-label="Close editor">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-          <path d="M6.22 6.22a.75.75 0 0 1 1.06 0L12 10.94l4.72-4.72a.75.75 0 1 1 1.06 1.06L13.06 12l4.72 4.72a.75.75 0 1 1-1.06 1.06L12 13.06l-4.72 4.72a.75.75 0 0 1-1.06-1.06L10.94 12 6.22 7.28a.75.75 0 0 1 0-1.06z" fill="currentColor" />
-        </svg>
-      </button>
-    </div>
-
-    <div class="editor-tabs" role="tablist" aria-label="Edit section">
-      <button type="button" class="editor-tab-btn is-active" data-editor-section="photos" id="editor-tab-photos">Photos (Tab 2)</button>
-      <button type="button" class="editor-tab-btn" data-editor-section="projects" id="editor-tab-projects">Projects (Tab 3)</button>
-      <button type="button" class="editor-tab-btn" data-editor-section="messages" id="editor-tab-messages">Home (Tab 1)</button>
-    </div>
-
-    <div class="editor-toolbar">
-      <button type="button" class="pill-action-btn" id="editor-add-btn">+ Add Card</button>
-      <label class="editor-toggle">
-        <input type="checkbox" id="editor-hints-toggle" checked />
-        <span>Empty box hints</span>
-      </label>
-    </div>
-
-    <div class="editor-list" id="editor-list"></div>
-
-    <div class="editor-footer">
-      <button type="button" class="pill-action-btn" id="editor-download-btn">Download content.js</button>
-      <button type="button" class="pill-action-btn pill-action-btn--ghost" id="editor-copy-btn">Copy JS</button>
-      <button type="button" class="pill-action-btn pill-action-btn--danger" id="editor-reset-btn">Reset</button>
-    </div>
-  </aside>
 
   <!-- Subtle toast notification -->
   <div class="toast glass-surface" id="toast" role="status" aria-live="polite" hidden></div>

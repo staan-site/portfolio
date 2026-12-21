@@ -2,10 +2,9 @@
    Staan.Site — Easy Site Content & Placeholder Config
    --------------------------------------------------------------------------
    Edit this ONE file to change text, images, links, or add more placeholder
-   cards to Tab 2 (Photos / Camera icon) and Tab 3 (Projects / Folder icon).
+   cards. Photos are view-only on the website and must be changed here.
 
-   Tip: You can also press "E" on the website to add, swap, or reorder cards
-   visually and download an updated copy of this content.js file!
+   All website content is read-only. Make changes in this file and reload the site.
 
    How to add an image:
    1. Put your image file inside the `assets/` folder (e.g. `assets/shot1.jpg`)
@@ -28,12 +27,12 @@ window.SITE_CONTENT = {
     contactEmail: "hello@staan.site",
     socialLinks: [
       { label: "GitHub", url: "https://github.com/staan-site", handle: "@staan-site" },
-      { label: "NetReach", url: "#", handle: "Owner" },
-      { label: "NetBerry", url: "#", handle: "Subsidiary" }
+      { label: "NetReach", url: "https://netreach.space", handle: "Owner" },
+      { label: "NetBerry", url: "https://netberry.online", handle: "Subsidiary" }
     ],
     // Show a subtle hint inside empty placeholder boxes (set false for completely blank boxes)
-    showPlaceholderHints: true,
-    placeholderHintText: "Add image in content.js or press E"
+    showPlaceholderHints: false,
+    placeholderHintText: "Add image in content.js"
   },
 
   // Tab 1: Home (House icon) — notification/message glass cards
