@@ -24,7 +24,7 @@ window.SITE_CONTENT = {
     contactButtonLabel: "Contact Me",
     contactTitle: "Contact Stan",
     contactSubtitle: "Reach out for projects, NetReach, NetBerry, or collaborations.",
-    contactEmail: "hello@staan.site",
+    contactEmail: "stan@staan.site",
     socialLinks: [
       { label: "GitHub", url: "https://github.com/staan-site", handle: "@staan-site" },
       { label: "NetReach", url: "https://netreach.space", handle: "Owner" },
@@ -96,11 +96,11 @@ window.SITE_CONTENT = {
   projects: [
     {
       id: "project-1",
-      image: "", // e.g. "assets/netreach.png" or "https://..."
+      image: "assets/NetBerry.png", // e.g. "assets/netreach.png" or "https://..."
       alt: "Project placeholder 1",
-      title: "Project 1",
-      caption: "Lorem Ipsum dolor sit amet\nmollit anim id est laborum",
-      link: "" // Optional: URL to your project / repo
+      title: "NetBerry Messenger",
+      caption: "A working alternative to the now dead BlackBerry messenger *BBM*",
+      link: "https://chat.netberry.online" // Optional: URL to your project / repo
     },
     {
       id: "project-2",
